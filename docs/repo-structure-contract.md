@@ -11,6 +11,8 @@ Status: Active
 
 This repo is a data-only mirror. Its backlog is the shop repo's GitHub Project, named in
 `docs/backlog-config.json`, so its stories live in the fourth-moon-market repo.
+It files no stories itself. `check_board_hygiene.py --verify-config` on that config stops by design,
+because the config belongs to the shop repo; the `board` exception below records it.
 
 ## Required structure
 
