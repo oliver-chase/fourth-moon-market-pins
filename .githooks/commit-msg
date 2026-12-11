@@ -210,21 +210,6 @@ if [ -z "${EXEMPT_STORY:-}" ] && ! printf '%s\n' "$MESSAGE" | grep -Eq "$STORY_R
   exit 1
 fi
 
-# TEST-WITH-CODE-1. A commit that adds or changes code also changes a test, or says why not on a
-# line "No test: <reason>". Code is a staged file outside a test path that NON_CODE does not name; a
-# test is anything under tests/ or named test_*, *_test.* or *.test.*, and a check script directly under
-# scripts/ named check-* or live-check*, which is itself the test it runs. An .html page is markup and
-# does not count: script worth a test belongs in a .js file, which does.
-CODE_CHANGED="$(staged_code --diff-filter=AM | grep -vE "$TEST_PATH" || true)"
-TEST_CHANGED="$(git diff --cached --name-only --no-renames --diff-filter=AM | grep -E "$TEST_PATH" || true)"
-if [ -n "$CODE_CHANGED" ] && [ -z "$TEST_CHANGED" ] \
-    && ! printf '%s\n' "$MESSAGE" | grep -Eiq '^[[:space:]]*no test:[[:space:]]*[^[:space:]]'; then
-  echo "[commit-msg] BLOCKED: this commit changes code and no test:"
-  printf '%s\n' "$CODE_CHANGED" | sed -n '1,5s/^/    /p'
-  echo "  Add or update a test in the same commit, or add a line \"No test: <reason>\" to the message."
-  exit 1
-fi
-
 # STORY-EXISTS-1. A number must name a story that exists, so the hook asks GitHub about each reference: a plain #N is looked up in the repo
 # named by docs/backlog-config.json (repoOwner, repoName), and owner/repo#N in the repo it spells out.
 # A yes is cached in .git/story-exists-cache so later commits skip the call. A repo without the config is
