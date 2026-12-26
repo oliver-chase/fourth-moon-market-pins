@@ -28,11 +28,6 @@ because the config belongs to the shop repo; the `board` exception below records
 - `resources/` — the free resource pages
 - `robots.txt` and `sitemap.xml` — crawl rules and the page list
 
-## Branches
-
-This repo works on `main`. If it needs a development or staging branch, name it here with
-what moves through it.
-
 ## Enforcement
 
 1. `bash scripts/validate.sh`, which also runs `npm run validate` when the repo has one
